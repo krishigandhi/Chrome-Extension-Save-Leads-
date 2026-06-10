@@ -4,7 +4,6 @@ let myLeads = [];
 const inputEl = document.getElementById('input-el');
 const ulEL = document.getElementById('ul-el');
 const tabEl = document.getElementById('tab-btn')
-
 const leadsfromLocalStorage = JSON.parse(localStorage.getItem(("myLeads")))
 const deleteEL = document.getElementById('delete-btn');
 
@@ -13,17 +12,17 @@ if(leadsfromLocalStorage){
   render(myLeads)
 }
 
-const tab = [
-  {url: 'https://www.linkedin.com/feed/'}
-]
+
 tabEl.addEventListener("click", function(){
+  chrome.tabs.query({active: true, currentWindow: true}, function(tabs){
   myLeads.push(tab[0].url)
   localStorage.setItem("myLeads",JSON.stringify(myLeads))
+  render(myLeads)
+  })
 })
-
 function render(leads){
 let listItems = " ";
-for(i=0;i<leads.length;i++){
+for(let i=0;i<leads.length;i++){
 //  ulEL.innerHTML+= "<li>"  + myLeads[i] + "</li>" + " "
 // const li = document.createElement('li');
 // li.textContent =  myLeads[i];
@@ -45,13 +44,10 @@ deleteEL.addEventListener("dblclick",function(){
 
 inputBtn.addEventListener("click", function(){
   myLeads.push(inputEl.value);
+  inputEl.value = " ";
   localStorage.setItem("myLeads",JSON.stringify(myLeads))
-
   render(myLeads);
-console.log(localStorage.getItem("myLeads"))
-
   // renderLead()
- inputEl.value = " ";
 })
 
 
